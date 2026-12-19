@@ -16,6 +16,15 @@ export const IMAGES = {
   wishesBanner: "/wedding/wishes-banner.png",
 } as const;
 
+// Revisi: aset slide utama dipindah ke repo remote (sudah jadi gambar/video
+// jadi — tidak perlu host sendiri). Nama tamu di cover diisi lewat ?to=kode.
+export const MEDIA = {
+  opening: "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/OPENING.jpg",
+  coupleVideo: "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/COUPLE.mp4",
+  event: "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/EVENT.jpg",
+  ourStory: "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/OURSTORY.jpg",
+} as const;
+
 export const WEDDING = {
   // Urutan tampil mengikuti permintaan: Ira & Rian (wanita dulu)
   couple: "Ira & Rian",
@@ -42,57 +51,34 @@ export const WEDDING = {
     "what greater thing is there for two human souls, than to feel that they are joined for life-to strength each other in all labor. to rest on each other in silent unspeakable memories at the moment of the last parting ? being deeply loved by someone gives you strength, while loving someone deeply gives you.",
 } as const;
 
-export const STORY = {
-  title: "Our Story",
-  intro:
-    "Setiap perjalanan cinta punya ceritanya sendiri — inilah cerita kami.",
-  body: "Awal pertama kita bertemu pada masa-masa sekolah di tahun 2018, dan menjalin hubungan di tahun ini juga. Sampai sama-sama kita lulus sekolah bareng, tapi setelah lama kita berdua punya kesibukan masing-masing, di tahun 2020 kita sempat mengakhiri hubungan ini. Kita berpisah ngga lama, cuma beberapa bulan doang. Setelah berpisah, kita mutusin buat kembali menjalin hubungan bersama lagi walaupun ngga ada kata balikan hehe. Dari 2021 sampai 2026, akhirnya kita berdua memutuskan untuk melangkah ke jenjang yang lebih serius lagi: menikah di awal tahun 2027. Penantian yang sangat lama dan rumit 😄",
-  timeline: [
-    { year: "2018", label: "Pertama Bertemu" },
-    { year: "2020", label: "Ujian & Jeda" },
-    { year: "2021", label: "Bersama Lagi" },
-    { year: "2027", label: "Selamanya" },
-  ],
-} as const;
-
+// Revisi: foto galeri diganti 7 foto baru dari aset remote.
 export const GALLERY = [
   {
-    src: "/wedding/groom.webp",
-    alt: "Mempelai pria Rian mengenakan beskap navy bersulam emas",
+    src: "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/3.jpg",
+    alt: "Galeri foto pernikahan Ira & Rian 3",
   },
   {
-    src: "/wedding/bride.webp",
-    alt: "Mempelai wanita Ira dengan mahkota pengantin emas",
+    src: "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/4.jpg",
+    alt: "Galeri foto pernikahan Ira & Rian 4",
   },
   {
-    src: "/wedding/gallery-3.jpg",
-    alt: "Ira dan Rian berdiri berdampingan dengan busana adat",
+    src: "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/5.jpg",
+    alt: "Galeri foto pernikahan Ira & Rian 5",
   },
   {
-    src: "/wedding/gallery-4.jpg",
-    alt: "Potret lengkap Ira dan Rian berbusana adat Minang",
-  },
-] as const;
-
-export const EVENTS = [
-  {
-    title: "Akad Nikah",
-    day: "Senin",
-    date: "11 Januari 2027",
-    time: "Pukul 10:10 WIB",
-    venue: "Kediaman Mempelai Wanita",
-    address:
-      "Jl.Kh.Munir KP. Karanganyar RT 001 RW 002, Ds.Singamerta, Kec.Ciruas, Kab.Serang-Banten",
-    maps: "https://maps.app.goo.gl/DrCt8fSk6AmMX55s7",
+    src: "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/6.jpg",
+    alt: "Galeri foto pernikahan Ira & Rian 6",
   },
   {
-    title: "Resepsi",
-    day: "Senin",
-    date: "11 Januari 2027",
-    time: "Sepulang Akad s.d. Selesai",
-    venue: "Kediaman Mempelai Wanita",
-    address:
-      "Jl.Kh.Munir KP. Karanganyar RT 001 RW 002, Ds.Singamerta, Kec.Ciruas, Kab.Serang-Banten",
-    maps: "https://maps.app.goo.gl/DrCt8fSk6AmMX55s7",
+    src: "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/7.jpg",
+    alt: "Galeri foto pernikahan Ira & Rian 7",
+  },
+  {
+    src: "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/8.jpg",
+    alt: "Galeri foto pernikahan Ira & Rian 8",
+  },
+  {
+    src: "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/9.jpg",
+    alt: "Galeri foto pernikahan Ira & Rian 9",
   },
 ] as const;
