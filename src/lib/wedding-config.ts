@@ -17,19 +17,19 @@ export const IMAGES = {
 } as const;
 
 export const WEDDING = {
-  groomShort: "Vidi",
-  brideShort: "Hening",
+  groomShort: "Rian",
+  brideShort: "Ira",
   groom: {
-    name: "Vidi Marcson",
-    parents: "Putra dari H. Heru Setiawan & Ibu Siti Amizah",
+    name: "M.Rian Adi Saputra",
+    parents: "Putra dari Bapak Rianto & Ibu Suhaiyah",
     photo: "/wedding/groom.webp",
   },
   bride: {
-    name: "Hening Ambarwati",
-    parents: "Putri dari H. Ahmad Anto & Ibu Rani Anjani",
+    name: "Ira Safira",
+    parents: "Putri dari Bapak Romli & Ibu Mar'ah",
     photo: "/wedding/bride.webp",
   },
-  dateLabel: "10 Juli 2027",
+  dateLabel: "11 Januari 2027",
   targetISO: "2027-07-10T08:00:00+07:00",
   quote:
     "what greater thing is there for two human souls, than to feel that they are joined for life-to strength each other in all labor. to rest on each other in silent unspeakable memories at the moment of the last parting ? being deeply loved by someone gives you strength, while loving someone deeply gives you.",
@@ -57,20 +57,20 @@ export const GALLERY = [
 export const EVENTS = [
   {
     title: "Akad Nikah",
-    day: "Sabtu",
-    date: "10 Juli 2027",
-    time: "08.00 - 10.00 WIB",
+    day: "Senin",
+    date: "11 Januari 2027",
+    time: "09.00 - 10.00 WIB",
     venue: "Kediaman Mempelai Wanita",
-    address: "Jl. Bundo Kandung No. 21, Bukittinggi, Sumatera Barat",
-    maps: "https://www.google.com/maps/search/?api=1&query=Bukittinggi%2C%20Sumatera%20Barat",
+    address: "Jl.Kh.Munir KP. Karanganyar RT 001 RW 002, Ds.Singamerta, Kec.Ciruas, Kab.Serang-Banten",
+    maps: "https://maps.app.goo.gl/DrCt8fSk6AmMX55s7",
   },
   {
     title: "Resepsi",
-    day: "Sabtu",
-    date: "10 Juli 2027",
-    time: "11.00 - 14.00 WIB",
-    venue: "Balai Pertemuan Kemuning",
-    address: "Jl. Raya Minangkabau No. 10, Padang Panjang, Sumatera Barat",
-    maps: "https://www.google.com/maps/search/?api=1&query=Padang%20Panjang%2C%20Sumatera%20Barat",
+    day: "Senin",
+    date: "11 Januari 2027",
+    time: "10.00 - Selesai",
+    venue: "Kediaman Mempelai Wanita",
+    address: "Jl.Kh.Munir KP. Karanganyar RT 001 RW 002, Ds.Singamerta, Kec.Ciruas, Kab.Serang-Banten",
+    maps: "https://maps.app.goo.gl/DrCt8fSk6AmMX55s7",
   },
 ] as const;
