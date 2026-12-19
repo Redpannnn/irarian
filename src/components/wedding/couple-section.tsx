@@ -41,7 +41,7 @@ export function CoupleSection() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="font-script text-[47px] leading-tight text-[#5d4230] sm:text-[58px] md:text-[65px]"
         >
-          {WEDDING.groomShort}
+          {WEDDING.brideShort}
         </motion.h2>
 
         <motion.p
@@ -61,7 +61,7 @@ export function CoupleSection() {
           transition={{ duration: 0.8, delay: 0.45, ease: "easeOut" }}
           className="font-script text-[47px] leading-tight text-[#5d4230] sm:text-[58px] md:text-[65px]"
         >
-          {WEDDING.brideShort}
+          {WEDDING.groomShort}
         </motion.h2>
       </div>
 
