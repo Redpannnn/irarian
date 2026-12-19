@@ -10,7 +10,13 @@ const fade = (delay: number) => ({
   transition: { duration: 0.8, delay, ease: "easeOut" as const },
 });
 
-export function CoverSection({ onOpen }: { onOpen: () => void }) {
+export function CoverSection({
+  onOpen,
+  guestName = "Tamu Undangan",
+}: {
+  onOpen: () => void;
+  guestName?: string;
+}) {
   return (
     <section
       id="cover"
@@ -28,6 +34,9 @@ export function CoverSection({ onOpen }: { onOpen: () => void }) {
         - phone: udah pas, nggak diubah (47px, bottom-[35vh])
         - desktop: dikecilin 15% (76→65px, & 29→25px, tanggal 13→11px)
           & diturunin dikit (bottom 35vh → 31vh)
+        Revisi: urutan nama jadi Ira & Rian (wanita dulu),
+        dan di bawah tanggal ada blok "Kepada Yth. <nama tamu>" —
+        nama tamu diisi lewat guest manager (link /?to=kode-tamu)
       */}
       <div
         className="absolute inset-x-0 bottom-[35vh] z-10 flex flex-col items-center px-6 text-center md:bottom-[31vh]"
@@ -42,7 +51,7 @@ export function CoverSection({ onOpen }: { onOpen: () => void }) {
           {...fade(0)}
           className="font-script text-[47px] leading-tight text-[#5d4230] sm:text-[58px] md:text-[65px]"
         >
-          {WEDDING.groomShort}
+          {WEDDING.brideShort}
         </motion.h1>
 
         <motion.p
@@ -56,7 +65,7 @@ export function CoverSection({ onOpen }: { onOpen: () => void }) {
           {...fade(0.3)}
           className="font-script text-[47px] leading-tight text-[#5d4230] sm:text-[58px] md:text-[65px]"
         >
-          {WEDDING.brideShort}
+          {WEDDING.groomShort}
         </motion.h2>
 
         <motion.p
@@ -65,6 +74,16 @@ export function CoverSection({ onOpen }: { onOpen: () => void }) {
         >
           {WEDDING.dateLabel}
         </motion.p>
+
+        {/* Blok tamu: Kepada Yth. + nama (dari guest manager, ?to=kode) */}
+        <motion.div {...fade(0.55)} className="mt-4 flex flex-col items-center">
+          <p className="font-elegant text-[10px] uppercase tracking-[0.3em] text-[#6b4e37] sm:text-[11px]">
+            Kepada Yth.
+          </p>
+          <p className="mt-0.5 max-w-[86vw] break-words font-script text-[26px] leading-snug text-[#5d4230] sm:text-[30px] md:text-[28px]">
+            {guestName}
+          </p>
+        </motion.div>
       </div>
 
       {/*
@@ -73,7 +92,7 @@ export function CoverSection({ onOpen }: { onOpen: () => void }) {
         di bagian bawah sampul
       */}
       <motion.div
-        {...fade(0.6)}
+        {...fade(0.7)}
         className="absolute inset-x-0 bottom-[18vh] z-10 flex scale-[0.575] justify-center"
       >
         <motion.div

@@ -30,8 +30,20 @@ export function BrideGroomSection() {
           </p>
         </Reveal>
 
+        {/*
+          Mempelai pria: nama panggilan (script) di atas foto,
+          lalu nama lengkap + orang tua
+        */}
         <Reveal delay={0.1} className="mt-12 flex flex-col items-center">
-          <FramedPhoto src={WEDDING.groom.photo} alt="Foto mempelai pria Vidi Marcson" />
+          <p className="font-elegant text-[10px] uppercase tracking-[0.35em] text-[#8a6a4b]">
+            Pria
+          </p>
+          <p className="mt-1 font-script text-2xl text-[#5d4230] sm:text-3xl">
+            {WEDDING.groom.nick}
+          </p>
+          <div className="mt-4">
+            <FramedPhoto src={WEDDING.groom.photo} alt="Foto mempelai pria Rian" />
+          </div>
           <h3 className="mt-6 font-script text-3xl text-[#5d4230] sm:text-4xl">
             {WEDDING.groom.name}
           </h3>
@@ -44,8 +56,20 @@ export function BrideGroomSection() {
           &amp;
         </Reveal>
 
+        {/*
+          Mempelai wanita: nama panggilan (script) di atas foto,
+          lalu nama lengkap + orang tua
+        */}
         <Reveal delay={0.1} className="flex flex-col items-center">
-          <FramedPhoto src={WEDDING.bride.photo} alt="Foto mempelai wanita Hening Ambarwati" />
+          <p className="font-elegant text-[10px] uppercase tracking-[0.35em] text-[#8a6a4b]">
+            Wanita
+          </p>
+          <p className="mt-1 font-script text-2xl text-[#5d4230] sm:text-3xl">
+            {WEDDING.bride.nick}
+          </p>
+          <div className="mt-4">
+            <FramedPhoto src={WEDDING.bride.photo} alt="Foto mempelai wanita Ira" />
+          </div>
           <h3 className="mt-6 font-script text-3xl text-[#5d4230] sm:text-4xl">
             {WEDDING.bride.name}
           </h3>
