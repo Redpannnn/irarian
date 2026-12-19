@@ -18,26 +18,26 @@ import { toast } from "sonner";
 import { IMAGES } from "@/lib/wedding-config";
 import { Reveal } from "./reveal";
 
-type Attendance = "hadir" | "tidak_hadir" | "ragu";
+type Attendance = "hadir" | "tidak" | "ragu";
 
 type RsvpEntry = {
   id: string;
   name: string;
   attendance: string;
-  guests: number;
+  count: number;
   message: string;
   createdAt: string;
 };
 
 const ATTENDANCE_OPTIONS: ReadonlyArray<readonly [Attendance, string]> = [
   ["hadir", "Hadir"],
-  ["tidak_hadir", "Tidak Hadir"],
+  ["tidak", "Tidak Hadir"],
   ["ragu", "Masih Ragu"],
 ];
 
 const ATTENDANCE_LABEL: Record<string, string> = {
   hadir: "Hadir",
-  tidak_hadir: "Tidak Hadir",
+  tidak: "Tidak Hadir",
   ragu: "Masih Ragu",
 };
 
@@ -53,8 +53,8 @@ export function RsvpSection() {
   const loadEntries = useCallback(async () => {
     try {
       const res = await fetch("/api/rsvp", { cache: "no-store" });
-      const json = (await res.json()) as { data?: RsvpEntry[] };
-      if (res.ok) setEntries(json.data ?? []);
+      const json = (await res.json()) as { rows?: RsvpEntry[] };
+      if (res.ok) setEntries(json.rows ?? []);
     } catch {
       /* ignore, empty state will show */
     } finally {
@@ -77,7 +77,7 @@ export function RsvpSection() {
         body: JSON.stringify({
           name,
           attendance,
-          guests: attendance === "tidak_hadir" ? 0 : Number(guests),
+          count: attendance === "tidak" ? 1 : Number(guests),
           message,
         }),
       });
@@ -194,7 +194,7 @@ export function RsvpSection() {
               </RadioGroup>
             </div>
 
-            {attendance !== "tidak_hadir" && (
+            {attendance !== "tidak" && (
               <div className="grid gap-2">
                 <Label htmlFor="rsvp-guests" className="text-[#5d4230]">
                   Jumlah Tamu
@@ -291,9 +291,9 @@ export function RsvpSection() {
                     >
                       {ATTENDANCE_LABEL[entry.attendance] ?? entry.attendance}
                     </span>
-                    {entry.attendance === "hadir" && entry.guests > 0 && (
+                    {entry.attendance === "hadir" && entry.count > 0 && (
                       <span className="text-[11px] text-[#8a6a4b]">
-                        ({entry.guests} tamu)
+                        ({entry.count} tamu)
                       </span>
                     )}
                   </div>
