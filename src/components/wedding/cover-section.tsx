@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { IMAGES, WEDDING } from "@/lib/wedding-config";
+import { MEDIA } from "@/lib/wedding-config";
 
 const fade = (delay: number) => ({
   initial: { opacity: 0, y: 18 },
@@ -23,76 +23,39 @@ export function CoverSection({
       aria-label="Sampul undangan pernikahan"
       className="relative flex h-svh items-center justify-center overflow-hidden"
     >
+      {/*
+        Revisi: background sekarang OPENING.jpg (aset remote) yang sudah
+        memuat semua tulisan — nama mempelai, tanggal, dan label
+        "Kepada Yth." — jadi tidak ada teks HTML lain di cover.
+      */}
       <div
         aria-hidden
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${IMAGES.cover})` }}
+        style={{ backgroundImage: `url(${MEDIA.opening})` }}
       />
 
       {/*
-        Nama mempelai & tanggal:
-        - phone: udah pas, nggak diubah (47px, bottom-[35vh])
-        - desktop: dikecilin 15% (76→65px, & 29→25px, tanggal 13→11px)
-          & diturunin dikit (bottom 35vh → 31vh)
-        Revisi: urutan nama jadi Ira & Rian (wanita dulu),
-        dan di bawah tanggal ada blok "Kepada Yth. <nama tamu>" —
-        nama tamu diisi lewat guest manager (link /?to=kode-tamu)
+        Nama tamu — satu-satunya tulisan HTML di cover, duduk tepat di
+        bawah label "Kepada Yth." yang sudah ada di gambar.
+        Halo krem tetap dipakai biar nama kebaca di atas area rumah.
       */}
-      <div
-        className="absolute inset-x-0 bottom-[35vh] z-10 flex flex-col items-center px-6 text-center md:bottom-[31vh]"
+      <motion.p
+        {...fade(0)}
+        className="absolute inset-x-0 bottom-[30vh] z-10 px-6 text-center font-script text-[26px] leading-snug text-[#5d4230] sm:text-[30px] md:text-[28px]"
         style={{
-          // halo krem kuat (efek stiker papercut) biar tulisan tetap kebaca
-          // kalau menempel di atas gambar rumah
           textShadow:
             "0 0 4px rgba(248,240,225,1), 0 0 9px rgba(248,240,225,1), 0 0 16px rgba(248,240,225,0.92), 0 0 26px rgba(248,240,225,0.7)",
         }}
       >
-        <motion.h1
-          {...fade(0)}
-          className="font-script text-[47px] leading-tight text-[#5d4230] sm:text-[58px] md:text-[65px]"
-        >
-          {WEDDING.brideShort}
-        </motion.h1>
-
-        <motion.p
-          {...fade(0.3)}
-          className="my-1 font-script text-[24px] text-[#8a6a4b] sm:text-[29px] md:text-[25px]"
-        >
-          &amp;
-        </motion.p>
-
-        <motion.h2
-          {...fade(0.3)}
-          className="font-script text-[47px] leading-tight text-[#5d4230] sm:text-[58px] md:text-[65px]"
-        >
-          {WEDDING.groomShort}
-        </motion.h2>
-
-        <motion.p
-          {...fade(0.45)}
-          className="mt-3 font-elegant text-[12px] tracking-[0.25em] text-[#6b4e37] sm:text-[13px] md:text-[11px]"
-        >
-          {WEDDING.dateLabel}
-        </motion.p>
-
-        {/* Blok tamu: Kepada Yth. + nama (dari guest manager, ?to=kode) */}
-        <motion.div {...fade(0.55)} className="mt-4 flex flex-col items-center">
-          <p className="font-elegant text-[10px] uppercase tracking-[0.3em] text-[#6b4e37] sm:text-[11px]">
-            Kepada Yth.
-          </p>
-          <p className="mt-0.5 max-w-[86vw] break-words font-script text-[26px] leading-snug text-[#5d4230] sm:text-[30px] md:text-[28px]">
-            {guestName}
-          </p>
-        </motion.div>
-      </div>
+        {guestName}
+      </motion.p>
 
       {/*
-        Tombol Open Invitation: scale 0.575 (revisi: digedein +15%),
-        posisinya diturunkan sampai berada di area gambar rumah
-        di bagian bawah sampul
+        Tombol Open Invitation — satu-satunya elemen interaktif di cover
+        (posisi & animasi pulse sama seperti sebelumnya)
       */}
       <motion.div
-        {...fade(0.7)}
+        {...fade(0.3)}
         className="absolute inset-x-0 bottom-[18vh] z-10 flex scale-[0.575] justify-center"
       >
         <motion.div
