@@ -8,8 +8,13 @@
  *
  *  STRATEGI (urutan prioritas):
  *   1. DATABASE_URL = libsql://... → remote Turso (+ DATABASE_AUTH_TOKEN).
- *   2. DATABASE_URL = file:...     → SQLite file lokal.
+ *   2. DATABASE_URL = file:...     → SQLite file lokal (hanya local dev).
  *   3. Kosong/invalid              → fallback file:./db/wedding.db
+ *      (HANYA di local dev. Di Vercel, fallback PASTI gagal karena
+ *      filesystem serverless read-only — error lama berbunyi
+ *      `ConnectionFailed("Unable to open connection to local database
+ *      /var/task/db/wedding.db: 14")` yang samar. Sekarang dilempar
+ *      sebagai pesan yang jelas supaya kelihatan di toast guest manager.)
  *
  *  Tabel dibuat otomatis (CREATE TABLE IF NOT EXISTS) tiap kali
  *  ensureTables dipanggil di awal route handler — self-healing,
@@ -18,6 +23,19 @@
 import { createClient, type Client } from "@libsql/client";
 import fs from "fs";
 import path from "path";
+
+const MSG_ENV_KOSONG_VERCEL =
+  "DATABASE_URL belum terbaca di deployment ini (env kosong di function). " +
+  "1) Pastikan DATABASE_URL = libsql://... (dari Turso) dan DATABASE_AUTH_TOKEN " +
+  "di-add di Vercel untuk SEMUA environment (Production + Preview). " +
+  "2) Env baru TIDAK berlaku untuk deployment lama — klik Redeploy setelah " +
+  "nambah/mengubah env, lalu buka halaman ini lagi.";
+
+const MSG_FILE_DI_VERCEL =
+  "DATABASE_URL masih memakai file: di Vercel. Filesystem serverless Vercel " +
+  "read-only, jadi SQLite lokal tidak bisa dibuka/ditulis. Pakai Turso: " +
+  "set DATABASE_URL = libsql://... dan DATABASE_AUTH_TOKEN di Vercel, " +
+  "lalu Redeploy.";
 
 function resolveDbUrl(): { url: string; authToken?: string } {
   const raw = (process.env.DATABASE_URL ?? "").trim();
@@ -39,7 +57,11 @@ function resolveDbUrl(): { url: string; authToken?: string } {
     ) {
       return { url: raw, authToken: process.env.DATABASE_AUTH_TOKEN };
     }
-    // file: — kalau relative, arahkan ke folder db/
+    // file: — di Vercel pasti gagal (read-only), kasih pesan yang jelas.
+    if (process.env.VERCEL) {
+      throw new Error(MSG_FILE_DI_VERCEL);
+    }
+    // file: — kalau relative, arahkan ke folder db/ (khusus local dev)
     const filePath = raw.slice("file:".length);
     if (filePath && !path.isAbsolute(filePath)) {
       const dir = path.resolve(process.cwd(), "db");
@@ -53,7 +75,13 @@ function resolveDbUrl(): { url: string; authToken?: string } {
     return { url: raw };
   }
 
-  // Fallback: SQLite file lokal di folder db/
+  // Fallback: SQLite file lokal di folder db/.
+  // Di Vercel fallback ini PASTI gagal (filesystem read-only, error
+  // sqlite "…: 14") — lebih baik lempar pesan yang menjelaskan solusinya.
+  if (process.env.VERCEL) {
+    throw new Error(MSG_ENV_KOSONG_VERCEL);
+  }
+
   const dir = path.resolve(process.cwd(), "db");
   try {
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -75,7 +103,8 @@ export function getClient(): Client {
   const { url, authToken } = resolveDbUrl();
   const isRemote = !url.startsWith("file:");
   console.log(
-    `[db] Using ${isRemote ? "Turso/libsql (remote)" : "SQLite (local file)"}:`,
+    "[db] Using",
+    isRemote ? "Turso/libsql (remote)" : "SQLite (local file)",
     url.replace(/:\/\/[^@]*/, "://***")
   );
   const client = createClient({ url, authToken });
