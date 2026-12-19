@@ -27,6 +27,8 @@ export const MEDIA = {
     "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/EVENT.jpg",
   ourStory:
     "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/OURSTORY.jpg",
+  closing:
+    "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/CLOSING.jpg",
 } as const;
 
 export const WEDDING = {
