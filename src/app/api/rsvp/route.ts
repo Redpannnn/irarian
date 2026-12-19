@@ -1,62 +1,65 @@
 import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
-import { db } from "@/lib/db";
+import { getClient, genId, ensureTables } from "@/lib/migrate";
 
-export const dynamic = "force-dynamic";
-
-const weddingRsvpSchema = z.object({
-  name: z.string().trim().min(2, "Nama minimal 2 karakter").max(80),
-  attendance: z.enum(["hadir", "tidak_hadir", "ragu"]),
-  guests: z.coerce.number().int().min(0).max(10).default(1),
-  message: z.string().trim().max(500).default(""),
-});
-
-type WeddingRsvpInput = z.infer<typeof weddingRsvpSchema>;
-
-export async function POST(request: NextRequest) {
-  let body: unknown;
+/** GET /api/rsvp — daftar RSVP & doa (terbaru dulu). */
+export async function GET() {
   try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Data tidak valid" }, { status: 400 });
-  }
-
-  const parsed = weddingRsvpSchema.safeParse(body);
-  if (!parsed.success) {
-    return NextResponse.json(
-      { error: "Data tidak valid", details: z.flattenError(parsed.error) },
-      { status: 400 },
+    const client = getClient();
+    await ensureTables(client);
+    const result = await client.execute(
+      "SELECT id, name, attendance, count, message, createdAt FROM Rsvp ORDER BY createdAt DESC LIMIT 200"
     );
-  }
-
-  const { name, attendance, guests, message } = parsed.data as WeddingRsvpInput;
-
-  // Tamu yang tidak hadir tidak membawa pendamping.
-  const finalGuests = attendance === "tidak_hadir" ? 0 : guests;
-
-  try {
-    const created = await db.weddingRsvp.create({
-      data: { name, attendance, guests: finalGuests, message },
-    });
-    return NextResponse.json({ data: created }, { status: 201 });
-  } catch (error) {
-    console.error("[RSVP] Gagal menyimpan konfirmasi:", error);
-    return NextResponse.json(
-      { error: "Gagal menyimpan konfirmasi" },
-      { status: 500 },
-    );
+    const rows = result.rows.map((r) => ({
+      id: String(r.id),
+      name: String(r.name),
+      attendance: String(r.attendance),
+      count: Number(r.count),
+      message: r.message === null ? null : String(r.message),
+      createdAt: String(r.createdAt),
+    }));
+    return NextResponse.json({ ok: true, rows });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    return NextResponse.json({ ok: false, error: msg }, { status: 500 });
   }
 }
 
-export async function GET() {
+/** POST /api/rsvp — simpan konfirmasi kehadiran + doa. */
+export async function POST(req: NextRequest) {
   try {
-    const rows = await db.weddingRsvp.findMany({
-      orderBy: { createdAt: "desc" },
-      take: 50,
+    const body = await req.json();
+    const name = typeof body?.name === "string" ? body.name.trim() : "";
+    const attendanceRaw =
+      typeof body?.attendance === "string" ? body.attendance : "";
+    const count =
+      typeof body?.count === "number" && Number.isFinite(body.count)
+        ? Math.max(1, Math.min(20, Math.floor(body.count)))
+        : 1;
+    const message =
+      typeof body?.message === "string" ? body.message.trim().slice(0, 500) : null;
+
+    if (!name) {
+      return NextResponse.json(
+        { ok: false, error: "Nama wajib diisi." },
+        { status: 400 }
+      );
+    }
+    const allowed = ["hadir", "tidak", "ragu"];
+    const attendance = allowed.includes(attendanceRaw) ? attendanceRaw : "ragu";
+
+    const client = getClient();
+    await ensureTables(client);
+    const id = genId();
+    await client.execute({
+      sql: "INSERT INTO Rsvp (id, name, attendance, count, message, createdAt) VALUES (?, ?, ?, ?, ?, ?)",
+      args: [id, name, attendance, count, message, new Date().toISOString()],
     });
-    return NextResponse.json({ data: rows });
-  } catch (error) {
-    console.error("[RSVP] Gagal memuat ucapan:", error);
-    return NextResponse.json({ error: "Gagal memuat ucapan" }, { status: 500 });
+    return NextResponse.json({
+      ok: true,
+      rsvp: { id, name, attendance, count, message },
+    });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    return NextResponse.json({ ok: false, error: msg }, { status: 500 });
   }
 }
