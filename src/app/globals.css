@@ -52,7 +52,7 @@
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
@@ -88,7 +88,7 @@
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -145,4 +145,17 @@ html {
 .fancy-scroll::-webkit-scrollbar-thumb {
   background-color: rgba(138, 106, 75, 0.5);
   border-radius: 9999px;
+}
+
+/*
+  Font variables — fallback manual karena next/font/google sudah
+  diganti <link> Google Fonts di src/app/layout.tsx (fix deploy).
+  Nama variabel tetap sama, jadi @theme inline di atas gak perlu diubah.
+*/
+:root {
+  --font-geist-sans: "Geist", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-great-vibes: "Great Vibes", "Brush Script MT", cursive;
+  --font-cormorant: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 }
