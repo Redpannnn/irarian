@@ -22,7 +22,7 @@ export const MEDIA = {
   opening:
     "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/OPENING.jpg",
   coupleVideo:
-    "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/COUPLE.mp4",
+    "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/COUPLEP2.mp4",
   event:
     "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/EVENT.jpg",
   ourStory:
