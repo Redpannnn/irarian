@@ -31,6 +31,16 @@ export const MEDIA = {
     "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/CLOSING.jpg",
 } as const;
 
+// Lagu latar: mulai autoplay tepat setelah tombol "Open Invitation" diklik
+// (slide cover ditutup / masuk slide 2). Loop sampai tamu menyalakan/mematikan
+// lewat tombol musik di pojok kanan atas.
+//
+// CATATAN: nama file di repo aset-memoraa adalah dayasmara.mp3 (bukan
+// dayamasmara.mp3). Kalau nanti file-nya di-rename, sesuaikan URL di bawah.
+export const MUSIC = {
+  url: "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/dayasmara.mp3",
+} as const;
+
 export const WEDDING = {
   // Urutan tampil mengikuti permintaan: Ira & Rian (wanita dulu)
   couple: "Ira & Rian",
