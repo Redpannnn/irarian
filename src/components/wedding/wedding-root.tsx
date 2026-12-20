@@ -8,7 +8,6 @@ import { CoverSection } from "./cover-section";
 import { CoupleVideoSection } from "./couple-video-section";
 import { GallerySection } from "./gallery-section";
 import { EventSection } from "./event-section";
-import { StorySection } from "./story-section";
 import { RsvpSection } from "./rsvp-section";
 import { ClosingSection } from "./closing-section";
 import GuestManager from "./guest-manager";
@@ -179,13 +178,12 @@ function Invitation() {
       <div className="flex flex-1 flex-col" inert={!opened}>
         {/*
           Revisi: slide couple (nama), countdown, dan detail mempelai
-          digabung jadi SATU slide video (COUPLE.mp4).
+          digabung jadi SATU slide video (COUPLEP2.mp4).
         */}
         <CoupleVideoSection />
 
         <GallerySection />
         <EventSection />
-        <StorySection />
         <RsvpSection />
 
         {/*
