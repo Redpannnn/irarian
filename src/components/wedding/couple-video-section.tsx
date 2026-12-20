@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { IMAGES, MEDIA } from "@/lib/wedding-config";
+import { useEffect, useRef, useState } from "react";
+import { IMAGES, MEDIA, WEDDING } from "@/lib/wedding-config";
 
 /**
  * Revisi: slide couple (nama mempelai), countdown, dan detail mempelai
@@ -12,9 +12,29 @@ import { IMAGES, MEDIA } from "@/lib/wedding-config";
  * autoplay + muted + loop biar jalan otomatis seperti slide animasi.
  * Background pattern di belakangnya nutupin area kosong di desktop,
  * karena videonya dibatasi max-w-md biar proporsinya tetap pas.
+ *
+ * Revisi 2: kotak countdown di scene 2 video masih kosong (hanya label
+ * Hari / Jam / Menit / Detik yang nempel di bagian bawah kotak). Di atas
+ * kotak-kotak itu dipasang overlay angka countdown LIVE yang menghitung
+ * mundur ke 11 Januari 2027 (WEDDING.targetISO), ukuran & posisinya
+ * mengikuti koordinat kotak di video (1080x5760) dalam satuan persen,
+ * jadi tetap nempel pas di semua ukuran layar.
  */
+
+// Hasil pengukuran kotak countdown di dalam video (resolusi asli 1080x5760):
+// - baris kotak : x 206–874, y 3118–3241 (tinggi kotak 124px)
+// - label video ("Hari" dst) berada di y ±3203–3222 → area kosong untuk
+//   angka ada di y 3118–3200 (bagian atas kotak, tepat di atas label)
+const BOX_TOP_PCT = 54.1319; // 3118 / 5760
+const BOX_AREA_H_PCT = 1.4236; // (3200 - 3118) / 5760 — berhenti tepat di atas label
+const BOX_W_PCT = 12.037; // 130 / 1080
+const BOX_LEFTS_PCT = [19.0741, 35.6481, 52.3148, 68.8889]; // kotak 1–4 / 1080
+
+const pad = (n: number, len = 2) => String(Math.max(0, n)).padStart(len, "0");
+
 export function CoupleVideoSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [now, setNow] = useState<number | null>(null);
 
   // Safeguard autoplay: beberapa browser menahan autoplay kalau atribut
   // `muted` belum ke-set sebagai property saat video siap.
@@ -25,6 +45,30 @@ export function CoupleVideoSection() {
     const tryPlay = video.play();
     if (tryPlay) tryPlay.catch(() => {});
   }, []);
+
+  // Tick countdown 1x per detik (null dulu biar SSR & client sama)
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setNow(Date.now()));
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearInterval(id);
+    };
+  }, []);
+
+  const target = new Date(WEDDING.targetISO).getTime(); // 11 Januari 2027
+  const diff = now === null ? 0 : Math.max(0, target - now);
+  const days = Math.floor(diff / 86_400_000);
+  const hours = Math.floor((diff % 86_400_000) / 3_600_000);
+  const minutes = Math.floor((diff % 3_600_000) / 60_000);
+  const seconds = Math.floor((diff % 60_000) / 1000);
+
+  const items = [
+    { value: pad(days, 3), label: "Hari" },
+    { value: pad(hours), label: "Jam" },
+    { value: pad(minutes), label: "Menit" },
+    { value: pad(seconds), label: "Detik" },
+  ];
 
   return (
     <section
@@ -38,18 +82,47 @@ export function CoupleVideoSection() {
         style={{ backgroundImage: `url(${IMAGES.pattern})` }}
       />
 
-      <video
-        ref={videoRef}
-        className="relative z-10 block h-auto w-full max-w-md"
-        src={MEDIA.coupleVideo}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        disablePictureInPicture
-        controlsList="nodownload"
-      />
+      {/* Wrapper video + overlay countdown (posisi % relatif ke video) */}
+      <div className="relative z-10 w-full max-w-md">
+        <video
+          ref={videoRef}
+          className="relative block h-auto w-full"
+          src={MEDIA.coupleVideo}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          controlsList="nodownload"
+        />
+
+        {/* Angka countdown live — nempel di area kosong kotak video,
+            tepat di atas label Hari / Jam / Menit / Detik */}
+        <div
+          role="timer"
+          aria-label="Countdown menuju hari pernikahan, 11 Januari 2027"
+        >
+          {items.map((it, i) => (
+            <span
+              key={it.label}
+              className="pointer-events-none absolute z-20 flex items-center justify-center font-elegant font-semibold text-[#f6ecd9]"
+              style={{
+                left: `${BOX_LEFTS_PCT[i]}%`,
+                top: `${BOX_TOP_PCT}%`,
+                width: `${BOX_W_PCT}%`,
+                height: `${BOX_AREA_H_PCT}%`,
+                fontSize: "min(7.04vw, 31.5px)",
+                lineHeight: 1,
+                fontVariantNumeric: "tabular-nums",
+                textShadow: "0 1px 2px rgba(43,30,18,0.45)",
+              }}
+            >
+              {now === null ? (i === 0 ? "000" : "00") : it.value}
+            </span>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
