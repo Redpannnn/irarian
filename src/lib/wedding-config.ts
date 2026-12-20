@@ -25,8 +25,6 @@ export const MEDIA = {
     "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/COUPLEP2.mp4",
   event:
     "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/EVENT.jpg",
-  ourStory:
-    "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/OURSTORY.jpg",
   closing:
     "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/IRA-RIAN/CLOSING.jpg",
 } as const;
@@ -97,18 +95,6 @@ export const EVENTS: readonly WeddingEvent[] = [
     maps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(WEDDING.address)}`,
   },
 ] as const;
-
-export const STORY = {
-  title: "Our Story",
-  intro: "Kisah singkat perjalanan cinta Ira & Rian hingga menuju hari bahagia.",
-  timeline: [
-    { year: "2018", label: "Awal Bertemu" },
-    { year: "2020", label: "Saling Mengenal" },
-    { year: "2021", label: "Komitmen" },
-    { year: "2027", label: "Menikah" },
-  ],
-  body: "Dari pertemuan sederhana hingga tumbuh bersama melewati banyak musim, kami belajar bahwa cinta bukan hanya tentang kecocokan, melainkan kesetiaan untuk saling menguatkan. Kini, dengan penuh syukur, kami melangkah ke babak baru untuk membangun rumah tangga selamanya.",
-} as const;
 
 // Revisi: foto galeri diganti 7 foto baru dari aset remote.
 export const GALLERY = [
