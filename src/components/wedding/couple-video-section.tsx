@@ -5,10 +5,10 @@ import { IMAGES, MEDIA, WEDDING } from "@/lib/wedding-config";
 
 /**
  * Revisi: slide couple (nama mempelai), countdown, dan detail mempelai
- * digabung jadi SATU slide berupa video COUPLE.mp4 (1080x5760, 3 scene
- * vertikal — nama, countdown, bride & groom).
+ * digabung jadi SATU slide berupa video (1080 lebar, 4 scene vertikal —
+ * nama, countdown, bride & groom) — video terbaru: COUPLEP2.mp4.
  *
- * Video ditampilkan penuh (tinggi mengikuti rasio, ~2.4 layar di HP),
+ * Video ditampilkan penuh (tinggi mengikuti rasio, ~3.2 layar di HP),
  * autoplay + muted + loop biar jalan otomatis seperti slide animasi.
  * Background pattern di belakangnya nutupin area kosong di desktop,
  * karena videonya dibatasi max-w-md biar proporsinya tetap pas.
@@ -17,16 +17,23 @@ import { IMAGES, MEDIA, WEDDING } from "@/lib/wedding-config";
  * Hari / Jam / Menit / Detik yang nempel di bagian bawah kotak). Di atas
  * kotak-kotak itu dipasang overlay angka countdown LIVE yang menghitung
  * mundur ke 11 Januari 2027 (WEDDING.targetISO), ukuran & posisinya
- * mengikuti koordinat kotak di video (1080x5760) dalam satuan persen,
- * jadi tetap nempel pas di semua ukuran layar.
+ * mengikuti koordinat kotak di video dalam satuan persen, jadi tetap
+ * nempel pas di semua ukuran layar.
+ *
+ * Revisi 3 (COUPLEP2.mp4): video baru 1080x7680 (dulu 1080x5760, 3 scene
+ * → sekarang 4 scene x 1920). Kotak countdown tetap di koordinat pixel
+ * yang sama (x 206–874, y 3115–3244), tapi karena kanvas video lebih
+ * tinggi, PERSEN posisinya berubah: top 54.13% → 40.56%. Konstanta di
+ * bawah sudah diukur ulang dari COUPLEP2.mp4.
  */
 
-// Hasil pengukuran kotak countdown di dalam video (resolusi asli 1080x5760):
-// - baris kotak : x 206–874, y 3118–3241 (tinggi kotak 124px)
+// Hasil pengukuran kotak countdown di dalam video COUPLEP2.mp4
+// (resolusi asli 1080x7680):
+// - baris kotak : x 206–874, y 3115–3244 (tinggi kotak 130px)
 // - label video ("Hari" dst) berada di y ±3203–3222 → area kosong untuk
-//   angka ada di y 3118–3200 (bagian atas kotak, tepat di atas label)
-const BOX_TOP_PCT = 54.1319; // 3118 / 5760
-const BOX_AREA_H_PCT = 1.4236; // (3200 - 3118) / 5760 — berhenti tepat di atas label
+//   angka ada di y 3115–3200 (bagian atas kotak, tepat di atas label)
+const BOX_TOP_PCT = 40.5599; // 3115 / 7680
+const BOX_AREA_H_PCT = 1.1068; // (3200 - 3115) / 7680 — berhenti tepat di atas label
 const BOX_W_PCT = 12.037; // 130 / 1080
 const BOX_LEFTS_PCT = [19.0741, 35.6481, 52.3148, 68.8889]; // kotak 1–4 / 1080
 
